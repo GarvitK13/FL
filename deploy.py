@@ -1,6 +1,7 @@
 import streamlit as st
 import tensorflow as tf
-from tensorflow.keras.models import load_model
+from tensorflow import keras
+from keras.models import load_model
 import numpy as np
 import pandas as pd
 from scipy import signal
@@ -25,10 +26,12 @@ st.set_page_config(
 def load_fl_model():
     """Load the federated learning model"""
     try:
+        # Load model with Keras 3 compatibility
         model = load_model('federated_ecg_model_final.h5')
         return model
     except Exception as e:
         st.error(f"❌ Error loading model: {e}")
+        st.warning("⚠️ Model could not be loaded. Please ensure 'federated_ecg_model_final.h5' exists.")
         return None
 
 # ============================================
